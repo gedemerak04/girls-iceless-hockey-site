@@ -27,10 +27,13 @@ window.GIHA = {
     dates: ""           // Event, Date, Notes
   },
 
+  // Leagues with no standings table (high school uses a weekly blind draw)
+  noStandings: ["High School"],
+
   grades: ["1st/2nd", "3rd/4th", "5th/6th", "7th/8th", "High School"],
 
   teams: {
-    "Barracudas":   "#ffc72c",
+    "Barracuda":   "#ffc72c",
     "Wolf Pack":    "#f06aa9",
     "Firebirds":    "#0e9aa7",
     "Road Runners": "#2463d1",
@@ -41,6 +44,7 @@ window.GIHA = {
   gyms: {
     "Lake Villa Township Hall": "37850 Rte 59, Lake Villa, IL 60046",
     "Grass Lake School":        "26177 W Grass Lake Rd, Antioch, IL 60002",
-    "Palombi Middle School":    "133 McKinley Ave, Lake Villa, IL 60046"
+    "Palombi Middle School - Old Gym": "133 McKinley Ave, Lake Villa, IL 60046",
+    "Palombi Middle School - New Gym": "133 McKinley Ave, Lake Villa, IL 60046"
   }
 };

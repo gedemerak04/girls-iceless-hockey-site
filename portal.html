@@ -65,7 +65,7 @@
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const col={Monsters:'#7a3fc4',Phantoms:'#b0125f',Barracudas:'#ffc72c','Wolf Pack':'#f06aa9',Firebirds:'#0e9aa7','Road Runners':'#2463d1'};
+const col={Monsters:'#7a3fc4',Phantoms:'#b0125f',Barracuda:'#ffc72c','Wolf Pack':'#f06aa9',Firebirds:'#0e9aa7','Road Runners':'#2463d1'};
 const tag=t=>`<span class="dot" style="background:${col[t]}"></span>${esc(t)}`;
 const roster=[
  ['Ava M.','4th','Yes','Jen M.','(847) 555-0141','Peanut allergy, EpiPen in bag','Blue Cross'],
@@ -87,7 +87,7 @@ function render(){
 const views={
  'Game day':()=>{const outN=Object.values(att).filter(v=>v==='out').length;return `<div class="grid two" style="align-items:start">
   <div class="card"><h3>Next game</h3><p style="font-size:20px;margin:0"><strong>Sat, Oct 24 &middot; 1:30 PM</strong></p><p>Grass Lake School, 26177 W Grass Lake Rd, Antioch</p>
-  <p style="font-size:18px">${tag('Monsters')} vs ${tag('Phantoms')}</p><p class="note">You also referee the 12:00 PM ${'3rd/4th'} game: Barracudas vs Road Runners.</p>
+  <p style="font-size:18px">${tag('Monsters')} vs ${tag('Phantoms')}</p><p class="note">You also referee the 12:00 PM ${'3rd/4th'} game: Barracuda vs Road Runners.</p>
   <h3 style="margin-top:28px">Enter final score</h3>
   <form id="scoref"><div class="score"><label for="s1" style="margin:0">${tag('Monsters')}</label><input id="s1" type="number" min="0" max="30" required></div>
   <div class="score"><label for="s2" style="margin:0">${tag('Phantoms')}</label><input id="s2" type="number" min="0" max="30" required></div>
@@ -108,13 +108,13 @@ const views={
   <div class="card"><h3>To do</h3><ul><li><span class="pend">3</span> scores waiting for approval</li><li><span class="pend">2</span> coaches missing background checks</li><li><span class="pend">5</span> players not yet on a team</li></ul>
   <p><button class="btn ghost" type="button" onclick="this.closest('.card').insertAdjacentHTML('beforeend','<div class=toast>Export ready: in the live portal this downloads registrations as a spreadsheet for the draft.</div>');this.disabled=true">Export registrations for the draft</button></p></div></div>`},
  'Rosters':()=>`<div class="card"><h3>All teams</h3><div class="scroll"><table class="stack"><thead><tr><th>League</th><th>Team</th><th>Coach</th><th>Players</th></tr></thead><tbody>
-  ${[['3rd/4th','Monsters','Coach J.',9],['3rd/4th','Phantoms','Coach R.',10],['3rd/4th','Barracudas','Coach A.',9],['1st/2nd','Wolf Pack','Coach S.',10],['5th/6th','Firebirds','Coach M.',9],['High School','Road Runners','Coach P.',8]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="note">Sample of 6 of 20 teams.</p></div>`,
+  ${[['3rd/4th','Monsters','Coach J.',9],['3rd/4th','Phantoms','Coach R.',10],['3rd/4th','Barracuda','Coach A.',9],['1st/2nd','Wolf Pack','Coach S.',10],['5th/6th','Firebirds','Coach M.',9],['High School','Road Runners','Coach P.',8]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="note">Sample of 6 of 20 teams.</p></div>`,
  'Announcement':()=>`<div class="card" style="max-width:720px"><h3>Site-wide announcement bar</h3><p>Shows across the top of every page. Use it for cancellations and league-wide news.</p>
   <label for="ann">Message</label><textarea id="ann" rows="3">${esc(announce)}</textarea>
   <div class="row" style="margin-top:12px"><div><label for="a1">Show from</label><input id="a1" type="date"></div><div><label for="a2">Until</label><input id="a2" type="date"></div></div>
   <p style="margin-top:14px"><button class="btn primary" id="post" type="button">Publish announcement</button></p><div id="postmsg"></div></div>`,
  'Coaches':()=>`<div class="card"><h3>Coach checklist</h3><div class="scroll"><table class="stack"><thead><tr><th>Coach</th><th>Team</th><th>Background check</th><th>Clinic</th></tr></thead><tbody>
-  ${[['Coach J.','Monsters',1,1],['Coach R.','Phantoms',1,1],['Coach A.','Barracudas',0,1],['Coach S.','Wolf Pack',1,0],['Coach M.','Firebirds',0,0]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td class="${r[2]?'ok':'pend'}">${r[2]?'Cleared':'Pending'}</td><td class="${r[3]?'ok':'pend'}">${r[3]?'Attended':'Not yet'}</td></tr>`).join('')}</tbody></table></div></div>`
+  ${[['Coach J.','Monsters',1,1],['Coach R.','Phantoms',1,1],['Coach A.','Barracuda',0,1],['Coach S.','Wolf Pack',1,0],['Coach M.','Firebirds',0,0]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td class="${r[2]?'ok':'pend'}">${r[2]?'Cleared':'Pending'}</td><td class="${r[3]?'ok':'pend'}">${r[3]?'Attended':'Not yet'}</td></tr>`).join('')}</tbody></table></div></div>`
 };
 function start(r){role=r;tab=tabsFor[r][0];$('#signin').hidden=true;$('#app').hidden=false;
   $('#who').textContent=r==='coach'?'Preview: signed in as Coach J., Monsters, 3rd/4th grade':'Preview: signed in as a board member';render();}
@@ -137,7 +137,7 @@ $('#view').addEventListener('submit',e=>{if(e.target.id==='scoref'){e.preventDef
 <footer class="foot"><div class="wrap">
 <div class="grid">
 <div><img src="img/logo-white.png" alt="" width="120" height="106" style="margin-bottom:14px"><p>A volunteer-run nonprofit floor hockey league for girls in grades 1 to 12, serving Lake Villa Township and nearby towns in Lake County, Illinois.</p></div>
-<div><h3>Where we play</h3><ul><li>Lake Villa Township Hall<br><span style="opacity:.75">37850 Rte 59, Lake Villa, IL 60046</span></li><li>Grass Lake School<br><span style="opacity:.75">26177 W Grass Lake Rd, Antioch, IL 60002</span></li><li>Palombi Middle School<br><span style="opacity:.75">133 McKinley Ave, Lake Villa, IL 60046</span></li></ul></div>
+<div><h3>Where we play</h3><ul><li>Lake Villa Township Hall<br><span style="opacity:.75">37850 Rte 59, Lake Villa, IL 60046</span></li><li>Grass Lake School<br><span style="opacity:.75">26177 W Grass Lake Rd, Antioch, IL 60002</span></li><li>Palombi Middle School<br><span style="opacity:.75">133 McKinley Ave, Lake Villa, IL 60046 (Old Gym and New Gym)</span></li></ul></div>
 <div><h3>League</h3><ul><li><a href="register.html">Register a player</a></li><li><a href="coaches.html#volunteer">Volunteer to coach</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="standings.html">Standings</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html#code">Code of conduct</a></li><li><a href="portal.html">Coach and board sign-in</a></li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="mailto:info@girlsicelesshockey.org">info@girlsicelesshockey.org</a></li><li><a href="https://www.instagram.com/girlsiceless">Instagram @girlsiceless</a></li><li><a href="https://www.facebook.com/girlsicelesshockey">Facebook</a></li></ul></div>
 </div>

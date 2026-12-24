@@ -8,8 +8,7 @@ const pad = n => String(n).padStart(2, '0');
 const parseDay = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fmtDay = s => parseDay(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-const color = t => C.teams[t] || '#999';
-const teamTag = t => `<span class="dot" style="background:${esc(color(t))}"></span>${esc(t)}`;
+const teamTag = t => (C.teams[t] ? `<span class="dot" style="background:${esc(C.teams[t])}"></span>` : '') + esc(t);
 
 /* ---------- menu ---------- */
 const menu = $('.menu');
@@ -42,17 +41,17 @@ async function sheet(key) {
 /* ---------- sample data (used until the Google Sheet is connected) ---------- */
 function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 const sampleTeams = {
-  '1st/2nd': ['Barracudas', 'Wolf Pack', 'Firebirds', 'Road Runners'],
-  '3rd/4th': ['Barracudas', 'Wolf Pack', 'Firebirds', 'Road Runners', 'Monsters', 'Phantoms'],
-  '5th/6th': ['Barracudas', 'Wolf Pack', 'Firebirds', 'Road Runners'],
-  '7th/8th': ['Barracudas', 'Wolf Pack', 'Firebirds', 'Road Runners'],
-  'High School': ['Barracudas', 'Wolf Pack']
+  '1st/2nd': ['Barracuda', 'Wolf Pack', 'Firebirds', 'Road Runners'],
+  '3rd/4th': ['Barracuda', 'Wolf Pack', 'Firebirds', 'Road Runners', 'Monsters', 'Phantoms'],
+  '5th/6th': ['Barracuda', 'Wolf Pack', 'Firebirds', 'Road Runners', 'Monsters', 'Phantoms'],
+  '7th/8th': ['Barracuda', 'Wolf Pack', 'Firebirds', 'Road Runners'],
+  'High School': ['Barracuda', 'Wolf Pack']
 };
 const slots = {
   '1st/2nd': { day: 1, gym: 'Lake Villa Township Hall', times: ['9:00 AM', '10:30 AM'] },
   '3rd/4th': { day: 1, gym: 'Grass Lake School', times: ['12:00 PM', '1:30 PM', '3:00 PM'] },
-  '5th/6th': { day: 2, gym: 'Palombi Middle School', times: ['1:00 PM', '2:30 PM'] },
-  '7th/8th': { day: 0, gym: 'Palombi Middle School', times: ['6:00 PM', '7:30 PM'] },
+  '5th/6th': { day: 1, gym: 'Palombi Middle School - Old Gym', times: ['9:00 AM', '10:30 AM', '12:00 PM'] },
+  '7th/8th': { day: 1, gym: 'Palombi Middle School - New Gym', times: ['9:00 AM', '10:30 AM'] },
   'High School': { day: 0, gym: 'Lake Villa Township Hall', times: ['7:00 PM'] }
 };
 function sampleGames() {
@@ -209,7 +208,9 @@ if (sched) load().then(d => {
 /* ---------- standings page ---------- */
 const st = $('#standings');
 if (st) load().then(d => {
-  st.innerHTML = C.grades.map(g => `<section class="card st-card" id="${g.replace(/\W/g, '').toLowerCase()}"><h2>${esc(g)}</h2>${standingsTable(standings(d.games, g))}</section>`).join('');
+  const skip = C.noStandings || [];
+  st.innerHTML = C.grades.map(g => `<section class="card st-card" id="${g.replace(/\W/g, '').toLowerCase()}"><h2>${esc(g)}</h2>${
+    skip.includes(g) ? '<p>High school teams are re-drawn every week, so there are no season standings. See the <a href="schedule.html">schedule</a> for each week\'s game.</p>' : standingsTable(standings(d.games, g))}</section>`).join('');
   if (!d.live) $('#sample-note').textContent = 'Sample standings, shown as of Oct 21. Real standings calculate automatically from the scores in the league Google Sheet.';
 });
 
