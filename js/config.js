@@ -22,9 +22,9 @@ window.GIHA = {
   // (File > Share > Publish to web > choose tab > CSV). Leave blank
   // to use the built-in sample data.
   sheets: {
-    games: "",          // Grade, Date, Time, Gym, Home, Away, HomeScore, AwayScore
-    announcements: "",  // Message, Start, End
-    dates: ""           // Event, Date, Notes
+    games: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0-H7clbSeIzd4nS8iP9Jng-KJfYNZ_J7yPDu96bQGF4P5BWOV0KNtS2L8WWEXpuzZPys9nRW8avMT/pub?single=true&output=csv&gid=100",  // Grade, Date, Time, Gym, Home, Away, HomeScore, AwayScore
+    announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0-H7clbSeIzd4nS8iP9Jng-KJfYNZ_J7yPDu96bQGF4P5BWOV0KNtS2L8WWEXpuzZPys9nRW8avMT/pub?single=true&output=csv&gid=200",  // Message, Start, End
+    dates: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0-H7clbSeIzd4nS8iP9Jng-KJfYNZ_J7yPDu96bQGF4P5BWOV0KNtS2L8WWEXpuzZPys9nRW8avMT/pub?single=true&output=csv&gid=300"  // Event, Date, Notes
   },
 
   // Leagues with no standings table (high school uses a weekly blind draw)
