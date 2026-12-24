@@ -167,6 +167,7 @@ const sched = $('#schedule');
 if (sched) load().then(d => {
   let grade = C.grades[0], team = '', show = 'upcoming';
   try { grade = localStorage.getItem('giha-grade') || grade; team = localStorage.getItem('giha-team') || ''; } catch {}
+  if (!d.games.some(g => parseDay(g.Date) >= d.today)) show = 'all'; // season over: open on the full season
   const gChips = $('#grade-chips'), tSel = $('#team-select'), vChips = $('#view-chips');
   gChips.innerHTML = C.grades.map(g => `<button class="chip" data-g="${esc(g)}">${esc(g)}</button>`).join('');
   function teamsFor(g) { return [...new Set(d.games.filter(x => x.Grade === g).flatMap(x => [x.Home, x.Away]))].sort(); }
