@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/portal"
+  to = "/portal.html"
+  status = 200
+
+[[headers]]
+  for = "/portal*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

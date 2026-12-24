@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Girls Iceless Hockey</title>
+<meta name="claude:search" content="Player registration form for a girls floor hockey league with sections for player details, parent contact, health notes and agreement checkboxes, then a continue-to-payment button. Like a youth sports signup page.">
+<meta name="description" content="Register your daughter for Girls Iceless Hockey, grades 1 to 12, in Lake Villa Township. Early-bird price $110 includes shirt, stick and puck.">
+<link rel="canonical" href="https://girlsicelesshockey.org/register">
+<meta property="og:title" content="Register | Girls Iceless Hockey">
+<meta property="og:description" content="Register your daughter for Girls Iceless Hockey, grades 1 to 12, in Lake Villa Township. Early-bird price $110 includes shirt, stick and puck.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://girlsicelesshockey.org/register">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+
+</head>
+<body>
+<div class="alert" role="status"></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img class="l" src="img/logo.png" alt="Girls Iceless Hockey logo" width="52" height="46"><img class="d" src="img/logo-white.png" alt="" width="52" height="46"><span>Girls Iceless<br>Hockey</span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="schedule.html">Schedule</a><a href="standings.html">Standings</a><a href="faq.html">FAQ</a><a href="coaches.html">Coaches</a><a href="about.html">About</a><a class="btn primary" href="register.html">Register</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>Register for <span data-season>2027</span></h1><p>Early-bird price: <strong><span data-fee>$110</span></strong> per player. Takes about five minutes. Payment happens on a secure checkout page after this form.</p></div></section>
+<section class="band"><div class="wrap grid two" style="align-items:start">
+<div>
+<form name="player-registration" class="form" data-netlify="true" data-done="reg-done" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="player-registration"><p hidden><label>Leave blank <input name="bot-field"></label></p>
+<fieldset><legend>Player</legend><div class="form">
+<div class="row"><div><label for="p-name">Player's full name</label><input id="p-name" name="player_name" required></div>
+<div><label for="p-shirt">Name on shirt</label><input id="p-shirt" name="shirt_name" maxlength="14"></div></div>
+<div class="row"><div><label for="p-grade">Grade in fall</label><select id="p-grade" name="grade" required><option value="">Choose</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option></select></div>
+<div><label for="p-age">Age</label><input id="p-age" name="age" type="number" min="5" max="19" required></div>
+<div><label for="p-size">Shirt size</label><select id="p-size" name="shirt_size" required><option value="">Choose</option><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Adult S</option><option>Adult M</option><option>Adult L</option><option>Adult XL</option></select></div></div>
+<div><label for="p-school">School</label><input id="p-school" name="school"></div>
+<div class="row"><div><label for="p-goalie">Interested in playing goalie?</label><select id="p-goalie" name="goalie"><option>Maybe</option><option>Yes</option><option>No</option></select></div>
+<div><label for="p-played">Played with us before?</label><select id="p-played" name="returning"><option>No, first season</option><option>Yes, 1 season</option><option>Yes, 2 or more seasons</option></select></div></div>
+</div></fieldset>
+<fieldset><legend>Parent or guardian</legend><div class="form">
+<div><label for="g-name">Full name</label><input id="g-name" name="parent_name" autocomplete="name" required></div>
+<div><label for="g-addr">Address</label><input id="g-addr" name="address" autocomplete="street-address" required></div>
+<div class="row"><div><label for="g-email">Email</label><input id="g-email" type="email" name="email" autocomplete="email" required></div>
+<div><label for="g-phone">Mobile phone</label><input id="g-phone" type="tel" name="phone" autocomplete="tel" required></div></div>
+</div></fieldset>
+<fieldset><legend>Health and safety</legend><div class="form">
+<div><label for="h-med">Anything her coach should know? (allergies, conditions, limitations)</label><textarea id="h-med" name="medical_notes" rows="3"></textarea></div>
+<div><label for="h-ins">Health insurance provider</label><input id="h-ins" name="insurance_provider"></div>
+<p class="note">Shared only with her coach and the board for game-day safety.</p>
+</div></fieldset>
+<fieldset><legend>Agreements</legend><div class="form">
+<label class="check"><input type="checkbox" name="waiver" required> I agree to the league's participation waiver and liability release.</label>
+<label class="check"><input type="checkbox" name="conduct" required> We have read the <a href="about.html#code">code of conduct</a> for players and parents.</label>
+<label class="check"><input type="checkbox" name="photos"> The league may use photos of my player on its website and social media.</label>
+<label class="check"><input type="checkbox" name="news" checked> Email me about off-season clinics and events.</label>
+</div></fieldset>
+<div><button class="btn primary" type="submit">Continue to payment</button></div>
+<p class="note">Card details are entered on our payment provider's secure page, never on this site.</p>
+</form>
+<div class="done" id="reg-done" hidden><h2>Thanks, she's registered!</h2><p>A receipt is on its way to your email. If the payment page did not open, use the link in that email.</p><h3>What happens next</h3><ul><li>Read the <a href="faq.html">FAQ</a> and the rules summary.</li><li>Teams are drafted in late summer.</li><li>Your coach contacts you about two weeks before the first game.</li><li>Pick up gym shoes and eye protection before game one.</li></ul></div>
+</div>
+<aside class="card" style="position:sticky;top:90px">
+<h3>Good to know</h3>
+<ul><li>Girls entering grades 1 to 12</li><li>One game a week, Sept to Dec</li><li>No practices</li><li>Shirt, stick and puck included</li><li>Bring gym shoes and eye protection</li><li>Sisters in the same league can be teammates</li></ul>
+<p>Want to coach? <a href="coaches.html#volunteer">Use the coach form</a>.</p>
+<p class="note">Preview only: submitting here shows the confirmation screen but sends nothing.</p>
+</aside>
+</div></section>
+</main>
+<div class="stripes" aria-hidden="true"><i style="background:#ffc72c"></i><i style="background:#f06aa9"></i><i style="background:#0e9aa7"></i><i style="background:#2463d1"></i><i style="background:#7a3fc4"></i><i style="background:#b0125f"></i></div>
+<footer class="foot"><div class="wrap">
+<div class="grid">
+<div><img src="img/logo-white.png" alt="" width="120" height="106" style="margin-bottom:14px"><p>A volunteer-run nonprofit floor hockey league for girls in grades 1 to 12, serving Lake Villa Township and nearby towns in Lake County, Illinois.</p></div>
+<div><h3>Where we play</h3><ul><li>Lake Villa Township Hall<br><span style="opacity:.75">37850 Rte 59, Lake Villa, IL 60046</span></li><li>Grass Lake School<br><span style="opacity:.75">26177 W Grass Lake Rd, Antioch, IL 60002</span></li><li>Palombi Middle School<br><span style="opacity:.75">133 McKinley Ave, Lake Villa, IL 60046</span></li></ul></div>
+<div><h3>League</h3><ul><li><a href="register.html">Register a player</a></li><li><a href="coaches.html#volunteer">Volunteer to coach</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="standings.html">Standings</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html#code">Code of conduct</a></li><li><a href="portal.html">Coach and board sign-in</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:info@girlsicelesshockey.org">info@girlsicelesshockey.org</a></li><li><a href="https://www.instagram.com/girlsiceless">Instagram @girlsiceless</a></li><li><a href="https://www.facebook.com/girlsicelesshockey">Facebook</a></li></ul></div>
+</div>
+<div class="base"><span>&copy; 2026 Girls Iceless Hockey Association</span><span>Serving Lake Villa, Lindenhurst, Round Lake, Antioch, Grayslake, Fox Lake, Third Lake, Gages Lake and Gurnee</span></div>
+</div></footer>
+<script src="js/config.js"></script><script src="js/site.js"></script>
+</body>
+</html>

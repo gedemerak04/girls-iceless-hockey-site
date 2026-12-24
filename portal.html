@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach and board portal | Girls Iceless Hockey</title>
+<meta name="claude:search" content="Sign-in and dashboard preview for coaches and board members of a girls floor hockey league: game-day attendance, score entry, roster with emergency info, parent messaging, registration totals and announcement editing.">
+<meta name="description" content="Sign-in for Girls Iceless Hockey coaches and board members.">
+<link rel="canonical" href="https://girlsicelesshockey.org/portal">
+<meta property="og:title" content="Coach and board portal | Girls Iceless Hockey">
+<meta property="og:description" content="Sign-in for Girls Iceless Hockey coaches and board members.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://girlsicelesshockey.org/portal">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="alert" role="status"></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img class="l" src="img/logo.png" alt="Girls Iceless Hockey logo" width="52" height="46"><img class="d" src="img/logo-white.png" alt="" width="52" height="46"><span>Girls Iceless<br>Hockey</span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="schedule.html">Schedule</a><a href="standings.html">Standings</a><a href="faq.html">FAQ</a><a href="coaches.html">Coaches</a><a href="about.html">About</a><a class="btn primary" href="register.html">Register</a></nav>
+</div></header>
+<main>
+
+<style>
+.pt{background:var(--deep);color:#fff;padding:40px 0 32px}.pt p{color:#d9cfe0;margin:0}
+.signin{max-width:440px;margin:56px auto}.signin .card{padding:32px}
+.gbtn{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.or{text-align:center;color:var(--soft);font-size:13px;margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.att{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tog{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}.tog button{min-height:40px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tog button[aria-pressed=true].in{background:var(--teal);color:#fff}.tog button[aria-pressed=true].out{background:var(--pink);color:#fff}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:10px}.bar i{display:block;height:22px;border-radius:6px;background:var(--pink)}
+.ok{color:var(--teal);font-weight:700}.pend{color:var(--pink-ink);font-weight:700}
+.toast{background:var(--teal);color:#fff;border-radius:10px;padding:12px 16px;margin-top:12px}
+</style>
+<section class="pt"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,52px)">Coach and board portal</h1><p id="who">Sign in to see your team.</p></div></section>
+<div class="wrap">
+<div id="signin" class="signin"><div class="card">
+<form id="login" class="form">
+<div><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="username" placeholder="coach@example.com"></div>
+<div><label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password"></div>
+<button class="btn primary" type="submit" style="width:100%">Sign in</button>
+<p class="or">or</p>
+<button class="btn gbtn" type="button" id="google">Continue with Google</button>
+</form>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<p style="font-weight:700;margin-bottom:10px">Preview the portal</p>
+<div class="chips"><button class="chip" data-role="coach">As a coach</button><button class="chip" data-role="board">As a board member</button></div>
+<p class="note" style="margin-top:12px">This is a design preview with made-up players. Nothing you enter is saved or sent.</p>
+</div></div>
+<div id="app" hidden>
+<div class="tabs chips" id="tabs"></div>
+<div id="view"></div>
+<p style="margin:40px 0"><button class="btn ghost" id="signout" type="button">Sign out</button></p>
+</div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col={Monsters:'#7a3fc4',Phantoms:'#b0125f',Barracudas:'#ffc72c','Wolf Pack':'#f06aa9',Firebirds:'#0e9aa7','Road Runners':'#2463d1'};
+const tag=t=>`<span class="dot" style="background:${col[t]}"></span>${esc(t)}`;
+const roster=[
+ ['Ava M.','4th','Yes','Jen M.','(847) 555-0141','Peanut allergy, EpiPen in bag','Blue Cross'],
+ ['Brooke T.','3rd','No','Mike T.','(847) 555-0172','None','Aetna'],
+ ['Chloe R.','4th','Maybe','Sara R.','(224) 555-0118','Asthma, inhaler','UnitedHealthcare'],
+ ['Delaney K.','3rd','No','Tom K.','(847) 555-0190','None','Blue Cross'],
+ ['Emma S.','4th','No','Laura S.','(224) 555-0133','None','Cigna'],
+ ['Harper L.','3rd','Yes','Dan L.','(847) 555-0127','None','Blue Cross'],
+ ['Isla W.','3rd','No','Kate W.','(224) 555-0165','Wears glasses','Humana'],
+ ['Mia D.','4th','No','Chris D.','(847) 555-0109','None','Aetna'],
+ ['Nora P.','3rd','Maybe','Amy P.','(224) 555-0184','None','Blue Cross']];
+const att={};
+let role='coach',tab='',announce='Picture day is this Saturday before each game.';
+const tabsFor={coach:['Game day','Roster','Message parents','Resources'],board:['Overview','Rosters','Announcement','Coaches']};
+function render(){
+  $('#tabs').innerHTML=tabsFor[role].map(t=>`<button class="chip" aria-pressed="${t===tab}" data-t="${t}">${t}</button>`).join('');
+  $('#view').innerHTML=views[tab]();
+}
+const views={
+ 'Game day':()=>{const outN=Object.values(att).filter(v=>v==='out').length;return `<div class="grid two" style="align-items:start">
+  <div class="card"><h3>Next game</h3><p style="font-size:20px;margin:0"><strong>Sat, Oct 24 &middot; 1:30 PM</strong></p><p>Grass Lake School, 26177 W Grass Lake Rd, Antioch</p>
+  <p style="font-size:18px">${tag('Monsters')} vs ${tag('Phantoms')}</p><p class="note">You also referee the 12:00 PM ${'3rd/4th'} game: Barracudas vs Road Runners.</p>
+  <h3 style="margin-top:28px">Enter final score</h3>
+  <form id="scoref"><div class="score"><label for="s1" style="margin:0">${tag('Monsters')}</label><input id="s1" type="number" min="0" max="30" required></div>
+  <div class="score"><label for="s2" style="margin:0">${tag('Phantoms')}</label><input id="s2" type="number" min="0" max="30" required></div>
+  <button class="btn primary" type="submit">Send score to the board</button></form><div id="scoremsg"></div></div>
+  <div class="card"><h3>Who's here today</h3><p class="note">${outN} out &middot; ${roster.length-outN} available. Tap Out for anyone missing.</p>
+  ${roster.map((r,i)=>`<div class="att"><span>${esc(r[0])}${r[2]==='Yes'?' <span class="note">goalie</span>':''}</span><span class="tog"><button class="in" data-i="${i}" data-v="in" aria-pressed="${att[i]!=='out'}">Here</button><button class="out" data-i="${i}" data-v="out" aria-pressed="${att[i]==='out'}">Out</button></span></div>`).join('')}</div></div>`},
+ 'Roster':()=>`<div class="card"><h3>${tag('Monsters')} &middot; 3rd/4th grade</h3><p class="note">Emergency details are visible to this team's coaches and the board only. Removed one month after the season ends.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Player</th><th>Grade</th><th>Goalie</th><th>Parent</th><th>Phone</th><th>Health notes</th><th>Insurance</th></tr></thead><tbody>
+  ${roster.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`,
+ 'Message parents':()=>`<div class="card" style="max-width:720px"><h3>Message all ${roster.length} Monsters families</h3>
+  <div class="chips" style="margin-bottom:14px"><button class="chip" aria-pressed="true">Text</button><button class="chip">Email</button></div>
+  <label for="msg">Message</label><textarea id="msg" rows="4">Good morning Monsters! Game today at 1:30 at Grass Lake School. Please reply if your player can't make it.</textarea>
+  <p style="margin-top:14px"><button class="btn primary" id="send" type="button">Send</button></p><div id="sendmsg"></div>
+  <p class="note">In the live portal, texts go out through a messaging service the league sets up, and replies come back to the coach.</p></div>`,
+ 'Resources':()=>`<div class="grid">${[['Rules at a glance','coaches.html'],['Equal playing time','coaches.html'],['Warm-up drills','coaches.html'],['Game-day checklist','coaches.html'],['Lineup template: 9 players','coaches.html'],['Coaches clinic slides','coaches.html']].map(([t,h])=>`<a class="card" href="${h}" style="text-decoration:none;color:inherit"><h3>${t}</h3><span class="note">Open</span></a>`).join('')}</div>`,
+ 'Overview':()=>{const g=[['1st/2nd',38],['3rd/4th',58],['5th/6th',36],['7th/8th',34],['High School',17]],tot=g.reduce((a,b)=>a+b[1],0),max=60;return `<div class="grid two" style="align-items:start">
+  <div class="card"><h3>Registrations: ${tot} players</h3><p class="note">Goal: 20% more players than last season.</p>${g.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/max*100}%"></i><strong>${v}</strong></div>`).join('')}</div>
+  <div class="card"><h3>To do</h3><ul><li><span class="pend">3</span> scores waiting for approval</li><li><span class="pend">2</span> coaches missing background checks</li><li><span class="pend">5</span> players not yet on a team</li></ul>
+  <p><button class="btn ghost" type="button" onclick="this.closest('.card').insertAdjacentHTML('beforeend','<div class=toast>Export ready: in the live portal this downloads registrations as a spreadsheet for the draft.</div>');this.disabled=true">Export registrations for the draft</button></p></div></div>`},
+ 'Rosters':()=>`<div class="card"><h3>All teams</h3><div class="scroll"><table class="stack"><thead><tr><th>League</th><th>Team</th><th>Coach</th><th>Players</th></tr></thead><tbody>
+  ${[['3rd/4th','Monsters','Coach J.',9],['3rd/4th','Phantoms','Coach R.',10],['3rd/4th','Barracudas','Coach A.',9],['1st/2nd','Wolf Pack','Coach S.',10],['5th/6th','Firebirds','Coach M.',9],['High School','Road Runners','Coach P.',8]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="note">Sample of 6 of 20 teams.</p></div>`,
+ 'Announcement':()=>`<div class="card" style="max-width:720px"><h3>Site-wide announcement bar</h3><p>Shows across the top of every page. Use it for cancellations and league-wide news.</p>
+  <label for="ann">Message</label><textarea id="ann" rows="3">${esc(announce)}</textarea>
+  <div class="row" style="margin-top:12px"><div><label for="a1">Show from</label><input id="a1" type="date"></div><div><label for="a2">Until</label><input id="a2" type="date"></div></div>
+  <p style="margin-top:14px"><button class="btn primary" id="post" type="button">Publish announcement</button></p><div id="postmsg"></div></div>`,
+ 'Coaches':()=>`<div class="card"><h3>Coach checklist</h3><div class="scroll"><table class="stack"><thead><tr><th>Coach</th><th>Team</th><th>Background check</th><th>Clinic</th></tr></thead><tbody>
+  ${[['Coach J.','Monsters',1,1],['Coach R.','Phantoms',1,1],['Coach A.','Barracudas',0,1],['Coach S.','Wolf Pack',1,0],['Coach M.','Firebirds',0,0]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td class="${r[2]?'ok':'pend'}">${r[2]?'Cleared':'Pending'}</td><td class="${r[3]?'ok':'pend'}">${r[3]?'Attended':'Not yet'}</td></tr>`).join('')}</tbody></table></div></div>`
+};
+function start(r){role=r;tab=tabsFor[r][0];$('#signin').hidden=true;$('#app').hidden=false;
+  $('#who').textContent=r==='coach'?'Preview: signed in as Coach J., Monsters, 3rd/4th grade':'Preview: signed in as a board member';render();}
+document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.role)));
+$('#login').addEventListener('submit',e=>{e.preventDefault();start('coach');});
+$('#google').addEventListener('click',()=>start('coach'));
+$('#signout').addEventListener('click',()=>{$('#app').hidden=true;$('#signin').hidden=false;$('#who').textContent='Sign in to see your team.';});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;render();}});
+$('#view').addEventListener('click',e=>{
+  const t=e.target.closest('.tog button');if(t){att[t.dataset.i]=t.dataset.v;render();return;}
+  if(e.target.id==='send')$('#sendmsg').innerHTML='<div class="toast">Preview only: in the live portal this goes to all 9 families.</div>';
+  if(e.target.id==='post'){announce=$('#ann').value;document.querySelector('.alert').textContent=announce;$('#postmsg').innerHTML='<div class="toast">Preview: the bar at the top of the page now shows your message. Live, this saves to the league sheet.</div>';}
+  if(e.target.closest('.chips')&&e.target.classList.contains('chip')&&!e.target.dataset.t){e.target.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===e.target));}
+});
+$('#view').addEventListener('submit',e=>{if(e.target.id==='scoref'){e.preventDefault();$('#scoremsg').innerHTML=`<div class="toast">Score sent: Monsters ${esc($('#s1').value)}, Phantoms ${esc($('#s2').value)}. Standings update once a board member approves it.</div>`;}});
+}
+</script>
+</main>
+<div class="stripes" aria-hidden="true"><i style="background:#ffc72c"></i><i style="background:#f06aa9"></i><i style="background:#0e9aa7"></i><i style="background:#2463d1"></i><i style="background:#7a3fc4"></i><i style="background:#b0125f"></i></div>
+<footer class="foot"><div class="wrap">
+<div class="grid">
+<div><img src="img/logo-white.png" alt="" width="120" height="106" style="margin-bottom:14px"><p>A volunteer-run nonprofit floor hockey league for girls in grades 1 to 12, serving Lake Villa Township and nearby towns in Lake County, Illinois.</p></div>
+<div><h3>Where we play</h3><ul><li>Lake Villa Township Hall<br><span style="opacity:.75">37850 Rte 59, Lake Villa, IL 60046</span></li><li>Grass Lake School<br><span style="opacity:.75">26177 W Grass Lake Rd, Antioch, IL 60002</span></li><li>Palombi Middle School<br><span style="opacity:.75">133 McKinley Ave, Lake Villa, IL 60046</span></li></ul></div>
+<div><h3>League</h3><ul><li><a href="register.html">Register a player</a></li><li><a href="coaches.html#volunteer">Volunteer to coach</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="standings.html">Standings</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html#code">Code of conduct</a></li><li><a href="portal.html">Coach and board sign-in</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:info@girlsicelesshockey.org">info@girlsicelesshockey.org</a></li><li><a href="https://www.instagram.com/girlsiceless">Instagram @girlsiceless</a></li><li><a href="https://www.facebook.com/girlsicelesshockey">Facebook</a></li></ul></div>
+</div>
+<div class="base"><span>&copy; 2026 Girls Iceless Hockey Association</span><span>Serving Lake Villa, Lindenhurst, Round Lake, Antioch, Grayslake, Fox Lake, Third Lake, Gages Lake and Gurnee</span></div>
+</div></footer>
+<script src="js/config.js"></script><script src="js/site.js"></script>
+</body>
+</html>
