@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register | Girls Iceless Hockey</title>
-<meta name="claude:search" content="Player registration form for a girls floor hockey league with sections for player details, parent contact, health notes and agreement checkboxes, then a continue-to-payment button. Like a youth sports signup page.">
+<meta name="claude:search" content="Player registration form for a girls floor hockey league with sections for player details, parent contact, health notes, agreement checkboxes and a typed-name signature, then a continue-to-payment button. Like a youth sports signup page.">
 <meta name="description" content="Register your daughter for Girls Iceless Hockey, grades 1 to 12, in Lake Villa Township. Early-bird price $110 includes shirt, stick and puck.">
 <link rel="canonical" href="https://girlsicelesshockey.org/register">
 <meta property="og:title" content="Register | Girls Iceless Hockey">
@@ -52,9 +52,11 @@
 <p class="note">Shared only with her coach and the board for game-day safety.</p>
 </div></fieldset>
 <fieldset><legend>Agreements</legend><div class="form">
-<label class="check"><input type="checkbox" name="waiver" required> I agree to the league's participation waiver and liability release.</label>
-<label class="check"><input type="checkbox" name="conduct" required> We have read the <a href="about.html#code">code of conduct</a> for players and parents.</label>
-<label class="check"><input type="checkbox" name="photos"> The league may use photos of my player on its website and social media.</label>
+<label class="check"><input type="checkbox" name="waiver" required> <span>I have read and agree to the league's <a href="waiver.html" target="_blank" rel="noopener">participation waiver and liability release</a>.</span></label>
+<label class="check"><input type="checkbox" name="conduct" required> <span>I have read and agree to the league's <a href="coaches.html#rules" target="_blank" rel="noopener">participation rules</a> and the <a href="about.html#code" target="_blank" rel="noopener">code of conduct</a> for players and parents.</span></label>
+<div class="sig"><label for="sig-name">Parent or guardian signature</label><input id="sig-name" name="signature" placeholder="Type your full name" autocomplete="off" autocapitalize="words" spellcheck="false" required>
+<p class="note">Typing your full name works as your signature. It confirms you agree to the participation waiver and liability release, the participation rules and the code of conduct. Signed on <span data-today></span>.</p></div>
+<input type="hidden" name="signed_on">
 <label class="check"><input type="checkbox" name="news" checked> Email me about off-season clinics and events.</label>
 </div></fieldset>
 <div><button class="btn primary" type="submit">Continue to payment</button></div>

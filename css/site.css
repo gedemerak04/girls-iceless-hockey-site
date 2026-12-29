@@ -71,6 +71,7 @@ summary::after{content:"+";font-size:26px;line-height:1;color:var(--pink-ink)}de
 details>div{padding:0 0 18px;max-width:70ch}
 .form{display:grid;gap:18px}.row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 fieldset{border:0;padding:0;margin:0 0 8px}legend{font-family:Anton,sans-serif;font-size:26px;margin-bottom:12px}
+.sig input{font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;font-size:24px}.sig input::placeholder{font-family:Inter,system-ui,sans-serif;font-size:16px}
 .check{display:flex;gap:12px;align-items:flex-start;font-weight:500}.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
 .done{background:var(--card);border-radius:var(--radius);padding:32px}
 .st-card{margin-bottom:24px}.st-card h2{font-size:30px}

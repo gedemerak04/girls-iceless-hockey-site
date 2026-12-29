@@ -221,6 +221,7 @@ for (const f of $$('form[data-netlify]')) {
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
+    const signed = $('[name=signed_on]', f); if (signed) signed.value = new Date().toISOString();
     const btn = $('button[type=submit]', f); btn.disabled = true;
     if (liveHost) {
       try { await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() }); }
@@ -232,5 +233,6 @@ for (const f of $$('form[data-netlify]')) {
   });
 }
 $$('[data-fee]').forEach(el => el.textContent = `$${C.earlyBirdFee}`);
+$$('[data-today]').forEach(el => el.textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
 $$('[data-season]').forEach(el => el.textContent = C.nextSeason);
 }
